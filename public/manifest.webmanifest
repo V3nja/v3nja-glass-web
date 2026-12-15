@@ -1,0 +1,46 @@
+{
+  "name": "BILIONMAIL — Temp Mail & Auto OTP",
+  "short_name": "BILIONMAIL",
+  "description": "Instant disposable email addresses that auto-detect your verification codes (OTP) with one-tap copy. No signup, no spam.",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#07061A",
+  "theme_color": "#0C0A1F",
+  "categories": ["utilities", "productivity"],
+  "lang": "en",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Open inbox",
+      "url": "/#inbox",
+      "description": "Jump straight to your temp inbox"
+    }
+  ]
+}

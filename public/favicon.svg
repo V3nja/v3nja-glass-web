@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="BILIONMAIL">
+  <defs>
+  
+  <linearGradient id="bm-bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#7C5CFF"/>
+    <stop offset="0.52" stop-color="#5B3DF5"/>
+    <stop offset="1" stop-color="#FF3D9A"/>
+  </linearGradient>
+  <radialGradient id="bm-glow" cx="0.22" cy="0.12" r="0.85">
+    <stop offset="0" stop-color="#ffffff" stop-opacity="0.55"/>
+    <stop offset="0.45" stop-color="#ffffff" stop-opacity="0.08"/>
+    <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="bm-ember" cx="0.86" cy="0.9" r="0.62">
+    <stop offset="0" stop-color="#FFB224" stop-opacity="0.65"/>
+    <stop offset="1" stop-color="#FFB224" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="bm-env" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#FFFFFF"/>
+    <stop offset="0.6" stop-color="#F1ECFF"/>
+    <stop offset="1" stop-color="#DCD2FF"/>
+  </linearGradient>
+  <linearGradient id="bm-flap" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#8B5CF6"/>
+    <stop offset="0.55" stop-color="#6C47FF"/>
+    <stop offset="1" stop-color="#4A2BD6"/>
+  </linearGradient>
+  <linearGradient id="bm-bolt" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#FFE95C"/>
+    <stop offset="0.55" stop-color="#FFB224"/>
+    <stop offset="1" stop-color="#FF6A00"/>
+  </linearGradient>
+  <linearGradient id="bm-hdr" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#FFFFFF"/>
+    <stop offset="1" stop-color="#FFE3F1"/>
+  </linearGradient>
+  <filter id="bm-shadow" x="-30%" y="-30%" width="160%" height="170%">
+    <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#1B0B4A" flood-opacity="0.42"/>
+  </filter>
+  <filter id="bm-boltshadow" x="-60%" y="-60%" width="220%" height="220%">
+    <feDropShadow dx="0" dy="0.45" stdDeviation="0.5" flood-color="#7A2E00" flood-opacity="0.45"/>
+  </filter></defs>
+  <rect x="16" y="16" width="480" height="480" rx="116" fill="url(#bm-bg)"/>
+       <rect x="16" y="16" width="480" height="480" rx="116" fill="url(#bm-glow)"/>
+       <rect x="16" y="16" width="480" height="480" rx="116" fill="url(#bm-ember)"/>
+       <rect x="24" y="24" width="464" height="464" rx="108" fill="none" stroke="#ffffff" stroke-opacity="0.24" stroke-width="6"/>
+       <g transform="translate(256 256) scale(1.04) translate(-256 -258)">
+  <g>
+    <!-- envelope body -->
+    <g filter="url(#bm-shadow)">
+      <rect x="134" y="158" width="244" height="196" rx="34" fill="url(#bm-env)"/>
+    </g>
+    <!-- top flap -->
+    <path d="M 144 188 Q 144 166 166 166
+             L 346 166 Q 368 166 368 188
+             L 276 250 Q 256 266 236 250 Z"
+          fill="url(#bm-flap)"/>
+    <path d="M 162 188 L 250 238"
+          stroke="#ffffff" stroke-opacity="0.35" stroke-width="7" stroke-linecap="round" fill="none"/>
+    <!-- side folds -->
+    <path d="M 154 340 L 226 280"
+          stroke="#6C47FF" stroke-opacity="0.16" stroke-width="12" stroke-linecap="round" fill="none"/>
+    <path d="M 358 340 L 286 280"
+          stroke="#6C47FF" stroke-opacity="0.16" stroke-width="12" stroke-linecap="round" fill="none"/>
+    <!-- lightning bolt -->
+    <g transform="translate(256 262) scale(6.4) translate(-12 -12)">
+      <path d="M13 2 L3 14 h7 l-1 8 L21 9 h-7 z" fill="url(#bm-bolt)" stroke="#ffffff" stroke-opacity="0.85" stroke-width="0.7" stroke-linejoin="round" filter="url(#bm-boltshadow)"/>
+    </g>
+    
+  </g></g>
+</svg>
