@@ -25,7 +25,7 @@ import {
   saveSession,
   saveVault,
 } from '../lib/storage';
-import { mergeVault, vaultEntryFromDetail, vaultEntryFromSummary } from './mailboxModel';
+import { isProviderNotice, mergeVault, vaultEntryFromDetail, vaultEntryFromSummary } from './mailboxModel';
 import type { MailDetail, MailSummary, MailboxSession, Prefs, VaultCode } from '../lib/types';
 import { playChime } from '../lib/sound';
 
@@ -203,13 +203,15 @@ export function useMailbox(): MailboxApi {
           saveSession(liveSession);
         }
 
+        // Hide the provider's own "Welcome" notice — it is not user mail.
+        const visible = result.messages.filter((m) => !isProviderNotice(m));
         const known = knownIdsRef.current;
         const firstLoad = !initializedInboxRef.current;
-        const added = result.messages.filter((m) => !known.has(m.id));
-        const liveIds = new Set(result.messages.map((m) => m.id));
+        const added = visible.filter((m) => !known.has(m.id));
+        const liveIds = new Set(visible.map((m) => m.id));
         knownIdsRef.current = liveIds;
 
-        setMessagesBoth(result.messages);
+        setMessagesBoth(visible);
         setLastSync(Date.now());
         setListError(null);
         if (!keepAliveAtRef.current) {
@@ -220,9 +222,9 @@ export function useMailbox(): MailboxApi {
         else if (added.length > 0) notifyNewMail(added);
 
         // Auto-capture OTP codes straight from list previews (no extra calls).
-        if (result.messages.length > 0) {
+        if (visible.length > 0) {
           const captured: VaultCode[] = [];
-          for (const m of result.messages) {
+          for (const m of visible) {
             const code = previewCode(m);
             if (code) captured.push(vaultEntryFromSummary(m, code, m.timestamp || Date.now()));
           }

@@ -49,3 +49,17 @@ export function mergeVault(current: VaultCode[], incoming: VaultCode[], cap = 60
 export function isUnread(message: MailSummary, readIds: Set<number>): boolean {
   return !message.read && !readIds.has(message.id);
 }
+
+/**
+ * Guerrilla Mail drops a "Welcome to Guerrilla Mail" notice into every fresh
+ * inbox. It is provider noise, not user mail, so the UI hides it.
+ */
+const PROVIDER_DOMAINS = ['guerrillamail.com', 'guerrillamailblock.com'];
+
+export function isProviderNotice(message: MailSummary): boolean {
+  const from = (message.from || '').toLowerCase();
+  const at = from.lastIndexOf('@');
+  if (at < 0) return false;
+  const domain = from.slice(at + 1).replace(/>$/, '');
+  return PROVIDER_DOMAINS.some((d) => domain === d || domain.endsWith(`.${d}`));
+}

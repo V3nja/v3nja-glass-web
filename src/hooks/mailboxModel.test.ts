@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isUnread, mergeVault, vaultEntryFromDetail, vaultEntryFromSummary } from './mailboxModel';
+import { isProviderNotice, isUnread, mergeVault, vaultEntryFromDetail, vaultEntryFromSummary } from './mailboxModel';
 import type { MailDetail, MailSummary, VaultCode } from '../lib/types';
 
 const summary: MailSummary = {
@@ -82,6 +82,13 @@ describe('mailbox model helpers', () => {
       source: 'body',
     }));
     expect(mergeVault([], many, 60)).toHaveLength(60);
+  });
+
+  it('flags the provider welcome notice as noise', () => {
+    expect(isProviderNotice(summary)).toBe(false);
+    expect(isProviderNotice({ ...summary, from: 'no-reply@guerrillamail.com' })).toBe(true);
+    expect(isProviderNotice({ ...summary, from: 'no-reply@guerrillamailblock.com' })).toBe(true);
+    expect(isProviderNotice({ ...summary, from: 'notguerrillamail.com@acme.com' })).toBe(false);
   });
 
   it('computes unread state', () => {
