@@ -204,6 +204,41 @@ ul { margin: 0; padding: 0; list-style: none; }
   padding: 24px;
 }
 
+/* Glass card = glass surface + card radius. Used by toasts, mobile nav, crash. */
+.glass-card {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: blur(22px) saturate(140%);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  border-radius: var(--r-lg);
+  padding: 16px;
+}
+
+/* Hero column wrapper — sizing only, layout comes from .hero grid. */
+.hero-copy { min-width: 0; }
+
+/* Nav brand link + CTA (desktop hides the CTA on small screens in responsive). */
+.nav-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 12px;
+  padding: 4px 6px 4px 2px;
+  transition: opacity 0.15s ease;
+}
+.nav-brand:hover { opacity: 0.9; }
+.nav-cta { white-space: nowrap; }
+
+/* Empty-state welcome variant: keeps the listening radar but adds a soft tint. */
+.empty-welcome {
+  background: radial-gradient(120% 90% at 50% 0%, rgba(124, 92, 255, 0.16), transparent 62%);
+  border-radius: var(--r-lg);
+}
+
+/* Reader error state is the same .reader-state shell; just keep the icon red. */
+.reader-error .reader-state-icon { color: #ff9da6; }
+
 .card-head {
   display: flex;
   align-items: center;
