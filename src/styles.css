@@ -1981,3 +1981,18 @@ ul { margin: 0; padding: 0; list-style: none; }
 .footer-bigboy strong { font-size: 11px; color: var(--ink); }
 .footer-bigboy small { color: var(--ink-mute); font-size: 9px; }
 .footer-bigboy > svg { flex: none; color: var(--ink-mute); }
+.creator-socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 12px;
+  max-width: 320px;
+  margin-top: 11px;
+}
+.creator-socials a {
+  color: var(--ink-mute);
+  font-size: 11px;
+  line-height: 1.5;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+.creator-socials a:hover, .creator-socials a:focus-visible { color: #fff; }
