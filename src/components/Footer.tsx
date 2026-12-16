@@ -43,7 +43,7 @@ export function Footer() {
           <h4>Good to know</h4>
           <p className="footer-note">
             Mail is delivered by the public <strong>Guerrilla Mail</strong> network. BILIONMAIL is an independent,
-            privacy-first client and is not affiliated with Guerrilla Mail.
+            lightweight client and is not affiliated with Guerrilla Mail. The provider handles delivery; avoid using disposable mail for sensitive or long-term accounts.
           </p>
           <a href="https://www.guerrillamail.com/" target="_blank" rel="noopener noreferrer" className="footer-ext">
             guerrillamail.com <ExternalLink size={13} />
@@ -53,7 +53,7 @@ export function Footer() {
 
       <div className="footer-bottom">
         <span>© {YEAR} BILIONMAIL · BIL!ON VIBEZ</span>
-        <span>Made for the WRLD · No cookies, no trackers</span>
+        <span>Made for the WRLD · No BILIONMAIL account or ad analytics</span>
       </div>
     </footer>
   );

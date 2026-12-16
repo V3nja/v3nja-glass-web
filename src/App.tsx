@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Code2, KeyRound, ShieldCheck, Sparkles, Zap } from 'lucide-react';
+import { KeyRound, ShieldCheck, Smartphone, Sparkles, Zap } from 'lucide-react';
 import { Background } from './components/Background';
 import { CodesVault } from './components/CodesVault';
 import { Footer } from './components/Footer';
@@ -9,6 +9,7 @@ import { Marquee } from './components/Marquee';
 import { MessageList } from './components/MessageList';
 import { MessageReader } from './components/MessageReader';
 import { Nav } from './components/Nav';
+import { PhoneNumbersCard } from './components/PhoneNumbersCard';
 import { Promo, TICKER } from './components/Promo';
 import { SettingsCard } from './components/SettingsCard';
 import { Toasts } from './components/Toasts';
@@ -203,14 +204,14 @@ export function App() {
           <div className="hero-copy">
             <span className="hero-kicker">
               <BrandMark size={22} />
-              <span>TEMP MAIL · AUTO OTP · ZERO SIGNUP</span>
+              <span>TEMP EMAIL · AUTO CODE DETECTION · NO SIGNUP</span>
             </span>
             <h1 id="hero-title">
               Temp inbox. <span className="grad-text">Instant codes.</span>
             </h1>
             <p className="hero-sub">
-              BILIONMAIL gives you a disposable address that catches every verification code, highlights it, and copies
-              it in one tap — while everyone else is still scrolling their inbox.
+              Get a disposable email inbox, watch new mail arrive, and copy detected codes in one tap. Email is live
+              today; US SMS numbers are not available yet.
             </p>
             <div className="hero-cta">
               <a href="#inbox" className="btn btn-primary btn-lg">
@@ -222,13 +223,13 @@ export function App() {
             </div>
             <ul className="hero-badges">
               <li>
-                <ShieldCheck size={15} /> Free forever
+                <ShieldCheck size={15} /> No account required
               </li>
               <li>
-                <KeyRound size={15} /> OTP auto-detect
+                <KeyRound size={15} /> Email code detection
               </li>
               <li>
-                <Code2 size={15} /> No app needed
+                <Smartphone size={15} /> US SMS coming soon
               </li>
             </ul>
           </div>
@@ -337,6 +338,7 @@ export function App() {
               onRequestNotifications={() => void handleRequestNotifications()}
               notificationPermission={notifPerm}
             />
+            <PhoneNumbersCard />
           </aside>
         </section>
 

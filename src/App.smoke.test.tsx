@@ -110,6 +110,8 @@ describe('App smoke', () => {
     expect(container.textContent).toContain('Temp inbox.');
     expect(container.textContent).toContain('Create my temp inbox');
     expect(container.textContent).toContain('CODES VAULT');
+    expect(container.textContent).toContain('US SMS NUMBERS');
+    expect(container.textContent).toContain('Phone inboxes are not live yet.');
   });
 
   it('creates an inbox, lists mail and surfaces the detected code', async () => {

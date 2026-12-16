@@ -1877,3 +1877,72 @@ ul { margin: 0; padding: 0; list-style: none; }
   .marquee-track { animation: none; }
   .bg-blob { animation: none; }
 }
+
+/* ---------- SMS rollout status ---------- */
+.phone-card {
+  overflow: hidden;
+  padding: 22px;
+  background:
+    radial-gradient(110% 90% at 100% 0%, rgba(53, 214, 237, 0.13), transparent 62%),
+    var(--glass-bg);
+}
+.phone-card .card-head { margin-bottom: 20px; }
+.phone-status {
+  flex: none;
+  border: 1px solid rgba(53, 214, 237, 0.28);
+  border-radius: 999px;
+  padding: 5px 8px;
+  color: #a9ecf7;
+  background: rgba(53, 214, 237, 0.08);
+  font: 700 9px/1 var(--font-mono);
+  letter-spacing: 0.11em;
+}
+.phone-card-mark {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 15px;
+  border: 1px solid rgba(53, 214, 237, 0.3);
+  border-radius: 15px;
+  color: #a9ecf7;
+  background: rgba(53, 214, 237, 0.1);
+}
+.phone-card h2 {
+  position: relative;
+  margin-bottom: 9px;
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.35;
+  letter-spacing: 0;
+}
+.phone-card > p {
+  color: var(--ink-mute);
+  font-size: 12.5px;
+  line-height: 1.65;
+}
+.phone-card-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 16px;
+  padding: 10px 11px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  color: var(--ink-soft);
+  background: rgba(255, 255, 255, 0.035);
+  font-size: 11px;
+  line-height: 1.45;
+}
+.phone-card-note svg { flex: none; color: var(--cyan); margin-top: 1px; }
+.phone-card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 16px;
+  color: #d3c8ff;
+  font-size: 12px;
+  font-weight: 800;
+}
+.phone-card-link:hover { color: #fff; }

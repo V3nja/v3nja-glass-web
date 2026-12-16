@@ -71,8 +71,8 @@ const FEATURES = [
   {
     icon: Lock,
     tone: 'violet',
-    title: 'No signup, no tracking',
-    text: 'Zero accounts, zero passwords, zero analytics. Your inbox lives in this tab and your device — nothing else.',
+    title: 'No BILIONMAIL account',
+    text: 'No account or password is needed to use the client. Mail is delivered by a third-party provider, so use disposable inboxes only for low-risk messages.',
   },
 ];
 
@@ -133,7 +133,7 @@ const TICKER = [
   'CUSTOM ADDRESS',
   'NO SIGNUP',
   'NO SPAM',
-  'ZERO TRACKING',
+  'NO ACCOUNT NEEDED',
 ];
 
 const TONES = ['violet', 'pink', 'amber', 'cyan'] as const;
