@@ -167,7 +167,9 @@ private fun MailHome(repository: MailRepository) {
                         Spacer(Modifier.height(14.dp))
                         Row(horizontalArrangement = Arrangement.spacedBy(9.dp)) {
                             Button(
-                                onClick = if (session == null) ::createInbox else ({ scope.launch { refresh() } }),
+                                onClick = {
+                                    if (session == null) createInbox() else scope.launch { refresh() }
+                                },
                                 enabled = !busy,
                                 colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF8C76FF), contentColor = Color.White),
                                 shape = RoundedCornerShape(13.dp)
