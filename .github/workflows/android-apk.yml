@@ -36,7 +36,7 @@ jobs:
         run: |
           set -o pipefail
           if ! ./gradlew --no-daemon --stacktrace :bilionmail:assembleDebug :biligram:assembleDebug 2>&1 | tee gradle-build.log; then
-            details="$(grep -E 'What went wrong:|Execution failed for task|Caused by:|Could not resolve|error:' gradle-build.log | tail -n 8 | tr '\n' ' ')"
+            details="$(grep -E 'What went wrong:|Execution failed for task|Caused by:|Could not resolve|^e: |Unresolved reference|Type mismatch|Overload resolution ambiguity|Cannot infer|error:' gradle-build.log | tail -n 16 | tr '\n' ' ')"
             echo "::error title=Native Android build failed::$details"
             exit 1
           fi
