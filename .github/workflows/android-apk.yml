@@ -55,7 +55,14 @@ jobs:
 
       - name: Build universal debug-signed APK
         working-directory: android
-        run: ./gradlew --no-daemon assembleDebug
+        shell: bash
+        run: |
+          set -o pipefail
+          if ! ./gradlew --no-daemon --stacktrace assembleDebug 2>&1 | tee gradle-build.log; then
+            details="$(grep -E 'What went wrong:|Execution failed for task|Caused by:|Could not resolve|error:' gradle-build.log | tail -n 8 | tr '\n' ' ')"
+            echo "::error title=Android Gradle build failed::$details"
+            exit 1
+          fi
 
       - name: Publish APK artifact
         uses: actions/upload-artifact@v4
@@ -64,3 +71,12 @@ jobs:
           path: android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 30
+
+      - name: Upload Android build diagnostics
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-gradle-diagnostics
+          path: android/gradle-build.log
+          if-no-files-found: ignore
+          retention-days: 7
