@@ -24,6 +24,7 @@ export function Footer() {
           <a href="#codes">Codes vault</a>
           <a href="#features">Features</a>
           <a href="#how">How it works</a>
+          <a href="/chat">BILION CHAT</a>
           <a href="#faq">FAQ</a>
         </div>
 

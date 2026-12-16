@@ -13,6 +13,7 @@ const LINKS = [
   { href: '#codes', label: 'Codes' },
   { href: '#features', label: 'Features' },
   { href: '#how', label: 'How it works' },
+  { href: '/chat', label: 'BILION CHAT' },
   { href: '#faq', label: 'FAQ' },
 ];
 

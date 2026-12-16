@@ -4,6 +4,10 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "cleanUrls": true,
+  "rewrites": [
+    { "source": "/chat", "destination": "/" },
+    { "source": "/chat/", "destination": "/" }
+  ],
   "headers": [
     {
       "source": "/(.*)",
