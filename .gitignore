@@ -13,6 +13,10 @@ android/local.properties
 android/build/
 android/app/build/
 android/.idea/
+native-android/.gradle/
+native-android/local.properties
+native-android/**/build/
+native-android/.idea/
 .arena
 image-search
 *.log

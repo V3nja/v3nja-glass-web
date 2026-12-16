@@ -1,4 +1,4 @@
-name: Build universal Android APK
+name: Build separate native Android APKs
 
 on:
   workflow_dispatch:
@@ -6,13 +6,8 @@ on:
     branches:
       - arena/d1f26313-v3nja-glass-web
     paths:
-      - 'src/**'
-      - 'public/**'
-      - 'android/**'
-      - 'capacitor.config.ts'
-      - 'package.json'
-      - 'package-lock.json'
-      - 'vite.config.ts'
+      - 'native-android/**'
+      - 'public/bigboy-logo.png'
       - '.github/workflows/android-apk.yml'
 
 permissions:
@@ -20,21 +15,11 @@ permissions:
 
 jobs:
   build:
-    name: Build installable universal APK
+    name: Build BILIONMAIL and BILIGRAM (native Android)
     runs-on: ubuntu-latest
-    env:
-      # Supabase publishable client configuration (not a service-role secret).
-      VITE_SUPABASE_URL: https://yhyecdgtygazztyuxmbx.supabase.co
-      VITE_SUPABASE_PUBLISHABLE_KEY: sb_publishable_OLPYXS_OScnp3PR60Mb34Q_pZePvyqr
     steps:
       - name: Checkout source
         uses: actions/checkout@v5
-
-      - name: Set up Node
-        uses: actions/setup-node@v5
-        with:
-          node-version: 24
-          cache: npm
 
       - name: Set up Java
         uses: actions/setup-java@v5
@@ -45,33 +30,30 @@ jobs:
       - name: Set up Android SDK
         uses: android-actions/setup-android@v4
 
-      - name: Install JavaScript dependencies
-        run: npm ci
-
-      - name: Build web app and sync native project
-        run: |
-          npm run build
-          npx cap sync android
-          # Capacitor generates this module with an unqualified extra-property
-          # reference that Gradle 8.13 does not resolve consistently.
-          sed -i 's/for (def func : cdvPluginPostBuildExtras)/for (def func : (project.ext.has("cdvPluginPostBuildExtras") ? project.ext.cdvPluginPostBuildExtras : []))/' android/capacitor-cordova-android-plugins/build.gradle
-
-      - name: Build universal debug-signed APK
-        working-directory: android
+      - name: Build both standalone native APKs
+        working-directory: native-android
         shell: bash
         run: |
           set -o pipefail
-          if ! ./gradlew --no-daemon --stacktrace assembleDebug 2>&1 | tee gradle-build.log; then
+          if ! ./gradlew --no-daemon --stacktrace :bilionmail:assembleDebug :biligram:assembleDebug 2>&1 | tee gradle-build.log; then
             details="$(grep -E 'What went wrong:|Execution failed for task|Caused by:|Could not resolve|error:' gradle-build.log | tail -n 8 | tr '\n' ' ')"
-            echo "::error title=Android Gradle build failed::$details"
+            echo "::error title=Native Android build failed::$details"
             exit 1
           fi
 
-      - name: Publish APK artifact
+      - name: Publish BILIONMAIL APK
         uses: actions/upload-artifact@v4
         with:
-          name: BIGBOY-WRLD-BILIONMAIL-universal-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          name: BILIONMAIL-native-universal-apk
+          path: native-android/bilionmail/build/outputs/apk/debug/bilionmail-debug.apk
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Publish BILIGRAM APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: BILIGRAM-native-universal-apk
+          path: native-android/biligram/build/outputs/apk/debug/biligram-debug.apk
           if-no-files-found: error
           retention-days: 30
 
@@ -79,7 +61,7 @@ jobs:
         if: failure()
         uses: actions/upload-artifact@v4
         with:
-          name: android-gradle-diagnostics
-          path: android/gradle-build.log
+          name: native-android-gradle-diagnostics
+          path: native-android/gradle-build.log
           if-no-files-found: ignore
           retention-days: 7

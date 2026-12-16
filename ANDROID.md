@@ -1,25 +1,17 @@
-# BILIONMAIL Android app
+# Android build status
 
-The Android shell is a Capacitor app (`com.bigboywrld.bilionmail`) that bundles the BILIONMAIL email inbox and BILION CHAT web build. The supplied BIGBOY logo is used for the launcher icon and splash screen. The web footer links to V3NJA's creator site.
+The old Capacitor Android directory is a WebView wrapper and is **not the product target**. The user has clarified that BILIONMAIL and BILIGRAM must be separate, genuinely native Android apps. Do not ship the earlier `BIGBOY-WRLD-BILIONMAIL-universal-apk` artifact.
 
-## Build locally
+Use the separate Jetpack Compose applications in [`NATIVE-ANDROID.md`](./NATIVE-ANDROID.md):
 
-Requirements: Node 24+, Java 21, Android SDK 36, and Android build tools.
+- BILIONMAIL — native temporary-email client
+- BILIGRAM — separate native social/chat app preview
+
+Build both with:
 
 ```sh
-npm ci
-npm run android:sync
-cd android && ./gradlew assembleDebug
+cd native-android
+./gradlew :bilionmail:assembleDebug :biligram:assembleDebug
 ```
 
-The installable debug-signed APK is created at `android/app/build/outputs/apk/debug/app-debug.apk`. It is a single APK containing Android's supported ABIs; it is suitable for sideload testing, not Play Store publishing.
-
-## CI artifact
-
-Pushing this branch runs `.github/workflows/android-apk.yml`. Download the `BIGBOY-WRLD-BILIONMAIL-universal-apk` artifact from the Actions run. The workflow builds the web bundle with the public Supabase client configuration, syncs Capacitor, then builds and uploads the APK.
-
-## Network and release notes
-
-Email and chat require internet access. The app does not send SMS; cellular data can still be billed by the carrier. Supabase credentials in the web bundle are publishable client credentials, not service-role keys. Chat messages are not end-to-end encrypted. A Play Store release requires a private signing key and store listing; do not commit signing keys to Git.
-
-The app points to the creator website `https://v3njamusic.web.app/` for current social links. Individual social URLs have not been copied into the app.
+GitHub Actions builds and publishes each APK as its own artifact. Read `NATIVE-ANDROID.md` for the accurate feature/security status: the BILIGRAM social preview stores drafts locally, while online feed/chat and end-to-end encryption are not implemented yet.
