@@ -1946,3 +1946,38 @@ ul { margin: 0; padding: 0; list-style: none; }
   font-weight: 800;
 }
 .phone-card-link:hover { color: #fff; }
+
+/* BIGBOY WRLD creator attribution */
+.footer-bigboy {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: fit-content;
+  max-width: 100%;
+  margin-top: 16px;
+  padding: 9px 12px 9px 9px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.035);
+  transition: border-color 0.18s ease, background 0.18s ease;
+}
+.footer-bigboy:hover {
+  border-color: rgba(210, 210, 225, 0.45);
+  background: rgba(255, 255, 255, 0.07);
+}
+.footer-bigboy img {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 10px;
+  object-fit: cover;
+}
+.footer-bigboy > span {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.footer-bigboy strong { font-size: 11px; color: var(--ink); }
+.footer-bigboy small { color: var(--ink-mute); font-size: 9px; }
+.footer-bigboy > svg { flex: none; color: var(--ink-mute); }

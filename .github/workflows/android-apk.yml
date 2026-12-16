@@ -1,0 +1,66 @@
+name: Build universal Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - arena/d1f26313-v3nja-glass-web
+    paths:
+      - 'src/**'
+      - 'public/**'
+      - 'android/**'
+      - 'capacitor.config.ts'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'vite.config.ts'
+      - '.github/workflows/android-apk.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build installable universal APK
+    runs-on: ubuntu-latest
+    env:
+      # Supabase publishable client configuration (not a service-role secret).
+      VITE_SUPABASE_URL: https://yhyecdgtygazztyuxmbx.supabase.co
+      VITE_SUPABASE_PUBLISHABLE_KEY: sb_publishable_OLPYXS_OScnp3PR60Mb34Q_pZePvyqr
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install JavaScript dependencies
+        run: npm ci
+
+      - name: Build web app and sync native project
+        run: |
+          npm run build
+          npx cap sync android
+
+      - name: Build universal debug-signed APK
+        working-directory: android
+        run: ./gradlew --no-daemon assembleDebug
+
+      - name: Publish APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: BIGBOY-WRLD-BILIONMAIL-universal-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 30

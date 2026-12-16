@@ -6,6 +6,13 @@ dist-ssr
 *.local
 .DS_Store
 coverage
+
+# Android local tooling and build outputs
+android/.gradle/
+android/local.properties
+android/build/
+android/app/build/
+android/.idea/
 .arena
 image-search
 *.log

@@ -204,3 +204,5 @@
   .chat-toast { right: 9px; bottom: 42px; }
 }
 @media (prefers-reduced-motion: reduce) { .chat-app *, .chat-app *::before, .chat-app *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; scroll-behavior: auto !important; } }
+.chat-creator-link { color: #a9a2bb !important; font-size: 9px; font-weight: 700; }
+.chat-creator-link:hover { color: #fff !important; }

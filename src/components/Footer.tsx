@@ -16,6 +16,11 @@ export function Footer() {
           <span className="footer-badge">
             <Heart size={13} /> A BIL!ON VIBEZ product
           </span>
+          <a className="footer-bigboy" href="https://v3njamusic.web.app/" target="_blank" rel="noopener noreferrer">
+            <img src="/bigboy-logo.png" alt="BIGBOY WRLD logo" />
+            <span><strong>Powered by BIGBOY WRLD</strong><small>Developed by V3NJA · Creator links &amp; socials</small></span>
+            <ExternalLink size={14} />
+          </a>
         </div>
 
         <div className="footer-col">

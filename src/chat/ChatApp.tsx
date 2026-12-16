@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent, type KeyboardEvent } from 'react';
+import { Capacitor } from '@capacitor/core';
 import type { User } from '@supabase/supabase-js';
 import {
   ArrowLeft,
@@ -223,7 +224,9 @@ export function ChatApp() {
           password,
           options: {
             data: { display_name: displayName.trim() },
-            emailRedirectTo: `${window.location.origin}/chat`,
+            emailRedirectTo: Capacitor.isNativePlatform()
+              ? 'https://bilionmail.vercel.app/chat'
+              : `${window.location.origin}/chat`,
           },
         });
         if (authError) throw authError;
@@ -492,7 +495,7 @@ export function ChatApp() {
 
       {user && error && <div className="chat-toast error" role="alert"><span>{error}</span><button aria-label="Dismiss" onClick={() => setError('')}><X size={15} /></button></div>}
       {user && notice && <div className="chat-toast success" role="status"><span>{notice}</span><button aria-label="Dismiss" onClick={() => setNotice('')}><X size={15} /></button></div>}
-      <footer className="chat-footer"><a href="/" className="chat-footer-back"><ArrowLeft size={14} /> BILIONMAIL</a><span>Internet chat · no SMS · cellular data may apply</span><span>Messages are not end-to-end encrypted.</span></footer>
+      <footer className="chat-footer"><a href="/" className="chat-footer-back"><ArrowLeft size={14} /> BILIONMAIL</a><a className="chat-creator-link" href="https://v3njamusic.web.app/" target="_blank" rel="noopener noreferrer">Powered by BIGBOY WRLD · V3NJA</a><span>Internet chat · no SMS · cellular data may apply</span><span>Messages are not end-to-end encrypted.</span></footer>
     </div>
   );
 }

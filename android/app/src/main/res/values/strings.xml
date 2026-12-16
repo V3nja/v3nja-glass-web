@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">BILIONMAIL</string>
+    <string name="title_activity_main">BILIONMAIL · BIGBOY WRLD</string>
+    <string name="package_name">com.bigboywrld.bilionmail</string>
+    <string name="custom_url_scheme">com.bigboywrld.bilionmail</string>
+</resources>
