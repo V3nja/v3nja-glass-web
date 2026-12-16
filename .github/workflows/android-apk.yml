@@ -52,6 +52,9 @@ jobs:
         run: |
           npm run build
           npx cap sync android
+          # Capacitor generates this module with an unqualified extra-property
+          # reference that Gradle 8.13 does not resolve consistently.
+          sed -i 's/for (def func : cdvPluginPostBuildExtras)/for (def func : (project.ext.has("cdvPluginPostBuildExtras") ? project.ext.cdvPluginPostBuildExtras : []))/' android/capacitor-cordova-android-plugins/build.gradle
 
       - name: Build universal debug-signed APK
         working-directory: android
